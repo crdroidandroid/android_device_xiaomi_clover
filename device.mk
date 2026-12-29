@@ -73,4 +73,5 @@ PRODUCT_PACKAGES += \
 
 # Wifi
 PRODUCT_PACKAGES += \
+    CloverWifiOnlyOverlay \
     CloverWifiOverlay

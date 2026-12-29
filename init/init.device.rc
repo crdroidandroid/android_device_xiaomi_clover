@@ -27,6 +27,13 @@
 #
 #
 
+# The variant without a modem has baseband "sda". Hide the telephony features before
+# system_server reads them, or com.android.phone waits forever for the radio HALs.
+on early-init && property:ro.boot.baseband=sda
+    mount none /dev/null /vendor/etc/permissions/android.hardware.telephony.cdma.xml bind
+    mount none /dev/null /vendor/etc/permissions/android.hardware.telephony.gsm.xml bind
+    mount none /dev/null /vendor/etc/permissions/android.hardware.telephony.ims.xml bind
+
 on boot
     start macaddress_setup
 
@@ -123,6 +130,8 @@ on property:ro.vendor.radio.noril=yes
     mount none /dev/null /system/priv-app/CallLogBackup/CallLogBackup.apk bind
     mount none /dev/null /system/priv-app/CellBroadcastReceiver/CellBroadcastReceiver.apk bind
     mount none /dev/null /system/priv-app/EmergencyInfo/EmergencyInfo.apk bind
+    stop vendor.netmgrd
+    stop vendor.radio-compat
 
 service macaddress_setup /vendor/bin/sh /vendor/bin/init.macaddress_setup.sh
     class main
